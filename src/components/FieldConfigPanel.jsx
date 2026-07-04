@@ -1,29 +1,34 @@
-function FieldConfigPanel({ selectedField }) {
-  if (!selectedField) {
-    return <p>Select a field to configure.</p>;
-  }
+function FieldConfigPanel({ selectedField, fields, setFields }) {
+  if (!selectedField) return <p>Select a field</p>;
+
+  const updateField = (key, value) => {
+    const updated = fields.map((f) =>
+      f.id === selectedField.id ? { ...f, [key]: value } : f
+    );
+
+    setFields(updated);
+  };
 
   return (
-    <div
-      style={{
-        border: "1px solid gray",
-        padding: "15px",
-        marginTop: "20px",
-      }}
-    >
-      <h2>{selectedField.type} Configuration</h2>
+    <div style={{ border: "1px solid black", padding: "10px" }}>
+      <h3>Field Settings</h3>
 
-      {selectedField.properties?.map((property, index) => (
-        <div key={index} style={{ marginBottom: "10px" }}>
-          <label>{property.name}</label>
-          <br />
+      <input
+        value={selectedField.label}
+        onChange={(e) => updateField("label", e.target.value)}
+        placeholder="Label"
+      />
 
-          <input
-            type="text"
-            placeholder={property.type}
-          />
-        </div>
-      ))}
+      <br />
+
+      <label>
+        <input
+          type="checkbox"
+          checked={selectedField.required}
+          onChange={(e) => updateField("required", e.target.checked)}
+        />
+        Required
+      </label>
     </div>
   );
 }
